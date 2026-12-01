@@ -26,7 +26,6 @@
 @media(max-width:760px){.energy{padding:18px;border-radius:20px}.energy-head{display:grid;gap:14px}.bmr{min-width:0}.energy-table{overflow-x:auto}.energy-row{min-width:720px;padding:12px}.energy-note{font-size:11px}}
 
 .measure-form>button:disabled{opacity:.68;cursor:wait;box-shadow:none}
-.backup-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.backup-actions #githubBackup{background:#11866b}@media(max-width:760px){.backup-actions{display:grid;grid-template-columns:1fr}.backup-actions button{width:100%}}
 
 /* Illustration anatomique réaliste : les valeurs restent affichées au-dessus. */
 .silhouette:after{content:"";position:absolute;inset:20px 24px 38px;background:url("anatomie-clinique-v2.png") center center/contain no-repeat;z-index:1;pointer-events:none}
@@ -59,3 +58,7 @@
 .silhouette .waist-zone,.silhouette svg .callout:nth-of-type(3){transform:translateY(-20px)}
 .silhouette .hips-zone,.silhouette svg .callout:nth-of-type(4){transform:translateY(-25px)}
 .silhouette .thigh-zone,.silhouette svg .callout:nth-of-type(5){transform:translateY(-13px)}
+
+.admin-backup>button{display:block;margin:12px 0;max-width:100%;white-space:normal}
+.admin-backup [hidden]{display:none!important}
+#backupMessage{overflow-wrap:anywhere}

@@ -1,0 +1,2 @@
+[functions.github-backup]
+verify_jwt = true

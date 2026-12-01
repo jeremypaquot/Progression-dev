@@ -1,3 +1,7 @@
 progression.db
 .venv/
 __pycache__/
+.env
+.env.*
+supabase/functions/.env
+supabase/.temp/

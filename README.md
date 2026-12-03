@@ -36,4 +36,4 @@ L’application installée utilise le même compte et les mêmes données synchr
 
 ## Suivi sportif (développement)
 
-Saisie des séances, distances de course et de vélo, bilan hebdomadaire personnalisé, totaux par semaine et par mois. Voir [le guide du suivi sportif](docs/SPORTS.md). La connexion automatique Strava est abandonnée ; le premier import d’historique utilise le fichier fourni par l’utilisateur.
+Saisie des séances, kilomètres de course et de vélo par période et en cumul, graphiques hebdomadaires et mensuels, répartition des sports, moyennes et bilan hebdomadaire personnalisé. Voir [le guide du suivi sportif](docs/SPORTS.md). La connexion automatique Strava est abandonnée ; le premier import d’historique utilise le fichier fourni par l’utilisateur.

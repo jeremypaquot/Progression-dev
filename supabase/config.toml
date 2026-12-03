@@ -1,2 +1,6 @@
 [functions.github-backup]
 verify_jwt = true
+
+# OAuth callback is public; every POST validates the caller with Supabase Auth.
+[functions.strava-dev]
+verify_jwt = false

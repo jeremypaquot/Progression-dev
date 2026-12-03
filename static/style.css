@@ -28,10 +28,6 @@
 .measure-form>button:disabled{opacity:.68;cursor:wait;box-shadow:none}
 
 /* Illustration anatomique réaliste : les valeurs restent affichées au-dessus. */
-.silhouette:after{content:"";position:absolute;inset:20px 24px 38px;background:url("anatomie-clinique-v2.png") center center/contain no-repeat;z-index:1;pointer-events:none}
-.silhouette svg,.silhouette-note{z-index:2}
-.silhouette .anatomy>ellipse,.silhouette .anatomy>path{opacity:0}
-.silhouette.female:after{background-image:url("anatomie-femme-v1.png")}
 
 /* Trophées et objectifs nutritionnels : règles d’interface sans effet sur les données. */
 .achievements{margin:15px 0;padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#fffdf7,#f2faf7);box-shadow:0 9px 30px #24424a0a}.achievements h2{margin:0;font-size:21px}.achievements .eyebrow{margin:0 0 5px}.achievements .muted{margin:6px 0 0}.trophy-list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin-top:18px}.trophy{display:grid;gap:4px;justify-items:center;min-height:102px;padding:13px 7px;border:1px solid #dce9e4;border-radius:16px;text-align:center}.trophy>span{font-size:25px;line-height:1}.trophy strong{font:800 15px 'Plus Jakarta Sans'}.trophy small{font-size:10px;line-height:1.3}.trophy.unlocked{border-color:#9ed9bd;background:linear-gradient(145deg,#f6fffa,#dff6e9);color:#08765d;box-shadow:0 8px 18px #11866b18}.trophy.locked{background:#f6f8f8;color:#8a989e;filter:saturate(.1)}.trophy.locked>span{opacity:.45;filter:grayscale(1)}.energy-row{grid-template-columns:1.55fr repeat(3,1fr)}.energy-row>:nth-child(3){display:none}@media(max-width:760px){.achievements{padding:18px;border-radius:20px}.trophy-list{display:flex;overflow-x:auto;padding:3px 2px 9px;scroll-snap-type:x proximity}.trophy{flex:0 0 108px;scroll-snap-align:start}.achievements h2{font-size:20px}}
@@ -54,11 +50,82 @@
 }
 
 /* Les repères suivent l’illustration anatomique affichée, pas l’ancien gabarit SVG. */
-.silhouette .waistline-zone,.silhouette svg .callout:nth-of-type(2){transform:translateY(-8px)}
-.silhouette .waist-zone,.silhouette svg .callout:nth-of-type(3){transform:translateY(-20px)}
-.silhouette .hips-zone,.silhouette svg .callout:nth-of-type(4){transform:translateY(-25px)}
-.silhouette .thigh-zone,.silhouette svg .callout:nth-of-type(5){transform:translateY(-13px)}
 
 .admin-backup>button{display:block;margin:12px 0;max-width:100%;white-space:normal}
 .admin-backup [hidden]{display:none!important}
 #backupMessage{overflow-wrap:anywhere}
+
+
+/* Les colonnes peuvent rétrécir sans subir la largeur native des dates iOS. */
+.measure-form,.profile-form{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.measure-form label,.profile-form label{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;line-height:1.45}
+.measure-form label:first-child{grid-column:auto}
+.measure-form input,.profile-form input,.profile-form select,.history-field input{display:block;width:100%;min-width:0;max-width:100%;min-inline-size:0;height:50px;min-height:50px;margin:0;font-size:16px;box-sizing:border-box}
+input[type=date]{-webkit-appearance:auto;appearance:auto;min-inline-size:0;padding-block:0;line-height:46px}
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:100%;display:flex;align-items:center}
+input[type=date]::-webkit-datetime-edit{padding:0}
+.measure-form>button,.profile-form>button{grid-column:1/-1;min-width:0;min-height:50px;margin-top:3px;white-space:normal}
+#appScreen:has(#entry.active) .fab-add,#appScreen:has(#profile.active) .fab-add{display:none}
+.history-field{display:block;min-width:0}
+.history-field>span{display:none}
+.history-actions{display:flex;justify-content:flex-end;gap:6px}
+.history-actions .icon{min-width:36px;margin:0;border:0;border-radius:9px;background:#e6f5ef;color:#08765d}
+.silhouette:after{display:none}
+.silhouette{min-height:0;padding:14px 8px 18px;gap:12px;overflow:hidden}
+.silhouette svg.anatomical-figure{display:block;width:100%;max-width:440px;height:auto;aspect-ratio:2/3;fill:none;border-radius:14px;overflow:hidden}
+.measurement-callout path{fill:none;stroke:#aaf2db;stroke-width:5}
+.measurement-callout circle{fill:#fff;stroke:#08765d;stroke-width:3}
+.measurement-callout .landmark-halo{fill:#aaf2db55;stroke:#aaf2db;stroke-width:3}
+.measurement-callout rect{fill:#102e43;fill-opacity:.96;stroke:#aaf2db;stroke-width:2}
+.anatomical-figure .landmark-label{fill:#bdf1df;font:800 38px 'DM Sans',sans-serif;letter-spacing:1px}
+.anatomical-figure .landmark-value{fill:#fff;font:800 44px 'DM Sans',sans-serif}
+.figure-weight rect{fill:#173047;fill-opacity:.96;stroke:#bdf1df;stroke-width:2}
+@media(max-width:900px){
+  .measure-form,.profile-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .history{padding:14px;overflow:visible}
+  .table-head{display:none}
+  .measure-row{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;gap:12px;margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:15px;background:#f8fbfa}
+  .history-field>span{display:block;min-height:18px;margin-bottom:6px;color:#425466;font-size:12px;font-weight:700;line-height:1.4}
+  .history-field:first-child,.history-actions{grid-column:1/-1}
+  .history-actions .icon{min-width:44px;min-height:44px}
+}
+@media(max-width:480px){
+  .measure-form,.profile-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;border-radius:18px}
+}
+
+@media(max-width:760px){
+  header{top:0;height:66px;padding:7px 12px;gap:8px}
+  header .logo .brand-words{display:none}
+  header .logo .brand-mark{width:30px;height:30px}
+  header nav{position:static;flex:1;min-width:0;height:auto;padding:0;gap:3px;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+  header nav .tab{min-width:0;min-height:46px;padding:7px 4px;font-size:11px;line-height:1.25;white-space:normal}
+  header .logout{flex:none;padding:6px;margin:0}
+  main{padding-top:20px;padding-bottom:110px}
+  .intro{margin-bottom:16px}
+  .intro h1{font-size:27px}
+  .intro .muted{font-size:14px}
+  .measure-form,.profile-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;border-radius:18px}
+  .measure-form label,.profile-form label{gap:6px;font-size:12px;line-height:1.35}
+  .measure-form label:first-child,.profile-form label:nth-child(1),.profile-form label:nth-child(2),.profile-form label:nth-child(5),.profile-form label:nth-child(6){grid-column:1/-1}
+  .measure-form input,.profile-form input,.profile-form select,.history-field input{height:46px;min-height:46px;padding-inline:11px;font-size:16px;border-radius:10px}
+  .measure-form>button,.profile-form>button{min-height:46px;padding:12px 14px;border-radius:11px}
+  .measure-row{gap:10px;padding:12px;margin-top:10px}
+  .history-field>span{font-size:11px;margin-bottom:5px}
+  .history-field input{height:44px;min-height:44px;font-size:16px}
+}
+@media(max-width:350px){
+  .measure-form,.profile-form{grid-template-columns:minmax(0,1fr)}
+  .profile-form label{grid-column:1/-1}
+}
+
+/* Information dans le flux du tableau de bord, jamais en superposition. */
+.pwa-install[hidden],.pwa-install button[hidden]{display:none!important}
+.pwa-install{position:static;display:flex;align-items:flex-start;gap:14px;width:100%;margin:18px 0 32px;padding:20px;border:1px solid #d5e5de;border-radius:18px;background:#fff;color:#173047;box-shadow:none}
+.brand-mark img{display:block;width:100%;height:100%;border-radius:inherit}
+.pwa-install img{flex:none;border-radius:12px;width:44px;height:44px}
+.pwa-install strong{font-size:14px}
+.pwa-install p{margin:6px 0 0;font-size:13px;line-height:1.55;color:#607569}
+.pwa-install #pwaInstallButton{margin-top:12px;padding:10px 14px;border:0;border-radius:10px;background:#08765d;color:#fff;font-size:13px;font-weight:700}
+@media(max-width:480px){.pwa-install{gap:12px;padding:16px}.pwa-install img{width:36px;height:36px}}

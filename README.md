@@ -23,3 +23,13 @@ Si GitHub refuse l’envoi, un message explique l’erreur ; le téléchargement
 3. Vérifier depuis le compte administrateur qu’un clic crée un fichier dans le dépôt privé. La configuration ne sera plus demandée dans l’application. Renouveler le secret serveur si le jeton expire ou est révoqué.
 
 Tests locaux : `node --test tests/*.test.cjs`.
+
+## Installation sur iPhone et Android
+
+La prod est une PWA : <https://jeremypaquot.github.io/Progression/>. L’icône reprend le logo E-Volution, avec une version adaptée aux masques Android et une icône Apple de 180 pixels.
+
+- **iPhone / iPad** : ouvrir dans Safari, choisir **Partager → Sur l’écran d’accueil → Ajouter**. Si Safari propose **Ouvrir comme app web**, laisser cette option activée.
+- **Android** : ouvrir dans Chrome, utiliser **Installer E-Volution** lorsque le bouton est proposé, ou le menu **Installer l’application / Ajouter à l’écran d’accueil**.
+- **Ordinateur** : utiliser l’option d’installation de Chrome ou Edge lorsqu’elle est disponible.
+
+L’application installée utilise le même compte et les mêmes données synchronisées. Internet reste nécessaire pour la connexion, la consultation des mesures et les sauvegardes. Sans connexion, une page explique comment réessayer ; aucune mesure ni réponse d’API n’est mise en cache par le service worker. Seuls cette page et les icônes publiques sont conservées. Les mises à jour ne forcent pas de rechargement pendant une saisie ; fermer puis rouvrir l’application permet l’activation d’une nouvelle version du service worker.

@@ -94,7 +94,7 @@ test('disconnect revokes Strava then removes credentials, failures retain connec
 });
 test('tokens are inaccessible to browser roles and widget is directly before recap',()=>{
  const sql=fs.readFileSync(path.join(root,'supabase/migrations/20261203120000_strava.sql'),'utf8');assert.equal((sql.match(/enable row level security/g)||[]).length,2);assert.equal((sql.match(/revoke all .* from public, anon, authenticated/g)||[]).length,2);
- const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.match(html,/id="sportActivity"[^>]*><\/section><section id="summary"/);assert.match(html,/id="stravaSettings"/);assert.doesNotMatch(clientSource,/client_secret|refresh_token|service_role/);
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.match(html,/id="sportActivity"[^>]*><\/section><section id="summary"/);assert.doesNotMatch(html,/static\/strava.js/);assert.doesNotMatch(clientSource,/client_secret|refresh_token|service_role/);
 });
 
 function browserClient(){

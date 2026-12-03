@@ -34,6 +34,6 @@ La prod est une PWA : <https://jeremypaquot.github.io/Progression/>. L’icône 
 
 L’application installée utilise le même compte et les mêmes données synchronisées. Internet reste nécessaire pour la connexion, la consultation des mesures et les sauvegardes. Sans connexion, une page explique comment réessayer ; aucune mesure ni réponse d’API n’est mise en cache par le service worker. Seuls cette page et les icônes publiques sont conservées. Les mises à jour ne forcent pas de rechargement pendant une saisie ; fermer puis rouvrir l’application permet l’activation d’une nouvelle version du service worker.
 
-## Strava (développement)
+## Suivi sportif (développement)
 
-Connexion persistante dans les paramètres, dernières séances et totaux hebdomadaires avant le récapitulatif. L’activation serveur et l’enregistrement de l’application Strava restent nécessaires : voir [le guide Strava dev](docs/STRAVA_DEV.md).
+Saisie des séances, distances de course et de vélo, bilan hebdomadaire personnalisé, totaux par semaine et par mois. Voir [le guide du suivi sportif](docs/SPORTS.md). La connexion automatique Strava est abandonnée ; le premier import d’historique utilise le fichier fourni par l’utilisateur.
